@@ -429,10 +429,10 @@ function ManageChallengesPage() {
                             letter => {
                                 const field =
                                     `option${letter}` as
-                                        | "optionA"
-                                        | "optionB"
-                                        | "optionC"
-                                        | "optionD";
+                                    | "optionA"
+                                    | "optionB"
+                                    | "optionC"
+                                    | "optionD";
 
                                 return (
                                     <div key={letter}>
@@ -478,10 +478,10 @@ function ManageChallengesPage() {
                                     ).find(letter => {
                                         const field =
                                             `option${letter}` as
-                                                | "optionA"
-                                                | "optionB"
-                                                | "optionC"
-                                                | "optionD";
+                                            | "optionA"
+                                            | "optionB"
+                                            | "optionC"
+                                            | "optionD";
 
                                         return (
                                             editor.challenge[field] ===
@@ -554,8 +554,8 @@ function ManageChallengesPage() {
                                 {saving
                                     ? "Saving..."
                                     : editor.mode === "create"
-                                      ? "Create Challenge"
-                                      : "Save Changes"}
+                                        ? "Create Challenge"
+                                        : "Save Changes"}
                             </button>
 
                             <button
@@ -576,9 +576,8 @@ function ManageChallengesPage() {
                     <h2>Challenges</h2>
 
                     <p>
-                        Official questions and your own questions
-                        are available here. Only questions you
-                        created can be edited or deleted.
+                        Your own questions. The official questions
+                        are used in the planet missions and Practice.
                     </p>
 
                     {loading ? (
@@ -590,7 +589,9 @@ function ManageChallengesPage() {
                             className="challenge-empty"
                             role="status"
                         >
-                            No challenges match your search.
+                            {searchString || subject
+                                ? "No challenges match your search."
+                                : "You haven't made any challenges yet."}
                         </p>
                     ) : (
                         <div className="gs-challenge-list">
@@ -607,21 +608,21 @@ function ManageChallengesPage() {
 
                                     {selected?.challengeId ===
                                         challenge.challengeId && (
-                                        <div>
-                                            <p>
-                                                A. {challenge.optionA}
-                                            </p>
-                                            <p>
-                                                B. {challenge.optionB}
-                                            </p>
-                                            <p>
-                                                C. {challenge.optionC}
-                                            </p>
-                                            <p>
-                                                D. {challenge.optionD}
-                                            </p>
-                                        </div>
-                                    )}
+                                            <div>
+                                                <p>
+                                                    A. {challenge.optionA}
+                                                </p>
+                                                <p>
+                                                    B. {challenge.optionB}
+                                                </p>
+                                                <p>
+                                                    C. {challenge.optionC}
+                                                </p>
+                                                <p>
+                                                    D. {challenge.optionD}
+                                                </p>
+                                            </div>
+                                        )}
 
                                     <div className="gs-button-row">
                                         <button
@@ -637,7 +638,7 @@ function ManageChallengesPage() {
                                             }
                                         >
                                             {selected?.challengeId ===
-                                            challenge.challengeId
+                                                challenge.challengeId
                                                 ? "Hide Details"
                                                 : "Details"}
                                         </button>
