@@ -48,7 +48,8 @@ public class CharacterController : Controller
             activeCharacterId = progress.ActiveCharacterId;
             ownedCharacterIds = await _characterService.GetOwnedCharacterIdsAsync(userId);
 
-            // "Owned only" needs to know what the player owns, so it is filtered here, not in the repository            if (ownedOnly)
+            // "Owned only" needs to know what the player owns, so it is filtered here, not in the repository
+            if (ownedOnly)
             {
                 characters = characters.Where(c => ownedCharacterIds.Contains(c.CharacterId));
             }
