@@ -128,7 +128,7 @@ Then open http://localhost:5173. The client calls the API on http://localhost:51
 
 On Windows PowerShell, `npm` can be blocked with "running scripts is disabled on this system". Use `npm.cmd ci` and `npm.cmd run dev` instead, or allow local scripts once with `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
 
-On startup the API creates the SQLite database `GalacticSlicerApi.db` if it is missing, applies all migrations and seeds the six planets, the five characters, the mission questions (the same `Questions.json` as Subapp 1, linked from `GalacticSlicer/DAL/SeedData/`) and the Admin role.
+On startup the API creates the SQLite database `GalacticSlicerApi.db` if it is missing, applies all migrations and seeds the six planets, the five characters, the mission questions (Subapp 2's own copy of `Questions.json` in `GalacticSlicer.Api/SeedData/`) and the Admin role.
 
 In Development the API creates a temporary key for signing the JWTs, so no setup is needed. Tokens then stop working when the API restarts, and players simply log in again. Outside Development a key must be set in `Jwt:Key`.
 

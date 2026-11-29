@@ -19,8 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\..\GalacticSlicer\DAL\SeedData\Questions.json"
-             Link="SeedData\Questions.json"
+    <!-- Subapp 2's own copy of the mission questions, so it doesn't depend on Subapp 1 -->
+    <Content Update="SeedData\Questions.json"
              CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
