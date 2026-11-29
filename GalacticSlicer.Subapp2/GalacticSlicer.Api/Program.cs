@@ -1,6 +1,7 @@
 
 using System.Security.Claims;
 using System.Security.Cryptography;
+using System.Linq;
 using GalacticSlicer.Api.Models;
 using GalacticSlicer.Api.DAL;
 using GalacticSlicer.Api.Filters;
@@ -33,9 +34,9 @@ builder.Services
 // Controllers
 // ============================================
 
-// LogExceptionFilter logs every unhandled controller error and returns a 500 with a message
 builder.Services.AddControllers(options =>
     options.Filters.Add<LogExceptionFilter>());
+
 builder.Services.AddOpenApi();
 
 // ============================================
@@ -64,12 +65,10 @@ builder.Services.AddScoped<ChallengeCompletionService>();
 builder.Services.AddScoped<PlanetProgressService>();
 builder.Services.AddScoped<RankService>();
 
-// Data access for the Missions, Practice and Progress controllers
 builder.Services.AddScoped<MissionService>();
 builder.Services.AddScoped<PracticeService>();
 builder.Services.AddScoped<ProgressDashboardService>();
 
-// Remembers the questions each mission handed out (see MissionQuestionStore)
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<MissionQuestionStore>();
 
@@ -87,22 +86,17 @@ if (string.IsNullOrWhiteSpace(jwtKey))
             "JWT key is missing. Configure Jwt:Key using User Secrets or environment variables.");
     }
 
-    // Generate a temporary development key if none is configured.
-    // Tokens become invalid when the API restarts.
     jwtKey = Convert.ToBase64String(
         RandomNumberGenerator.GetBytes(32));
 
-    // Make the generated key available to AuthController.
     builder.Configuration["Jwt:Key"] = jwtKey;
 }
 
 var jwtIssuer = builder.Configuration["Jwt:Issuer"]
-    ?? throw new InvalidOperationException(
-        "JWT issuer is missing.");
+    ?? throw new InvalidOperationException("JWT issuer is missing.");
 
 var jwtAudience = builder.Configuration["Jwt:Audience"]
-    ?? throw new InvalidOperationException(
-        "JWT audience is missing.");
+    ?? throw new InvalidOperationException("JWT audience is missing.");
 
 byte[] keyBytes;
 
@@ -188,19 +182,65 @@ using (var scope = app.Services.CreateScope())
     // Apply existing migrations without deleting the database.
     await context.Database.MigrateAsync();
 
-    // Seed six planets, five starter characters,
-    // and the official questions from Questions.json.
+    // Seed planets, starter characters and official questions.
     await DBInit.SeedAsync(context);
 
-    // Create the Admin role and optionally bootstrap
-    // an administrator account using configuration.
     var logger = scope.ServiceProvider
         .GetRequiredService<ILogger<Program>>();
 
+    // Seed administrator account.
     await DBInit.SeedAdminAsync(
         scope.ServiceProvider,
         app.Configuration,
         logger);
+
+    // ========================================
+    // Seed Regular Test User (Development Only)
+    // ========================================
+
+    if (app.Environment.IsDevelopment())
+    {
+        var userManager = scope.ServiceProvider
+            .GetRequiredService<UserManager<IdentityUser>>();
+
+        const string testEmail = "user@galacticslicer.local";
+        const string testPassword = "User123!";
+
+        var testUser = await userManager
+            .FindByEmailAsync(testEmail);
+
+        if (testUser == null)
+        {
+            testUser = new IdentityUser
+            {
+                UserName = testEmail,
+                Email = testEmail,
+                EmailConfirmed = true
+            };
+
+            var result = await userManager.CreateAsync(
+                testUser,
+                testPassword);
+
+            if (!result.Succeeded)
+            {
+                throw new InvalidOperationException(
+                    "Could not create test user: " +
+                    string.Join(", ",
+                        result.Errors.Select(e => e.Description)));
+            }
+
+            logger.LogInformation(
+                "Development test user created: {Email}",
+                testEmail);
+        }
+        else
+        {
+            logger.LogInformation(
+                "Development test user already exists: {Email}",
+                testEmail);
+        }
+    }
 }
 
 // ============================================
