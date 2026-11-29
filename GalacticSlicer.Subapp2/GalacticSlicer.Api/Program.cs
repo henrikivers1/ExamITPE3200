@@ -34,6 +34,7 @@ builder.Services
 // Controllers
 // ============================================
 
+// LogExceptionFilter logs every unhandled controller error and returns a 500 with a message
 builder.Services.AddControllers(options =>
     options.Filters.Add<LogExceptionFilter>());
 
@@ -64,11 +65,11 @@ builder.Services.AddScoped<CharacterGameplayService>();
 builder.Services.AddScoped<ChallengeCompletionService>();
 builder.Services.AddScoped<PlanetProgressService>();
 builder.Services.AddScoped<RankService>();
-
+// Data access for the Missions, Practice and Progress controllers
 builder.Services.AddScoped<MissionService>();
 builder.Services.AddScoped<PracticeService>();
 builder.Services.AddScoped<ProgressDashboardService>();
-
+// Remembers the questions each mission handed out (see MissionQuestionStore)
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<MissionQuestionStore>();
 
@@ -86,9 +87,12 @@ if (string.IsNullOrWhiteSpace(jwtKey))
             "JWT key is missing. Configure Jwt:Key using User Secrets or environment variables.");
     }
 
+    // Generate a temporary development key if none is configured.
+    // Tokens become invalid when the API restarts.
     jwtKey = Convert.ToBase64String(
         RandomNumberGenerator.GetBytes(32));
 
+    // Make the generated key available to AuthController.
     builder.Configuration["Jwt:Key"] = jwtKey;
 }
 
