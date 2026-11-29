@@ -81,7 +81,7 @@ public class ChallengeCompletionService : IChallengeCompletionService
                 return false;
             }
 
-                       // A planet without a subject is a final exam (Endor): it mixes questions from every subject.
+            // A planet without a subject is a final exam (Endor): it mixes questions from every subject.
             // Decided by the data, not the name, so an admin can rename or add planets.
             bool isFinalExam = planet.Subject == null;
 

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace GalacticSlicer.ViewModels;
 
 // The Create and Edit forms for a player's own challenge (Views/Challenge/_ChallengeForm.cshtml).
-// Only the fields the player fills in: the owner, title, source, planet and reward are set by the server.
+// Only the fields the player fills in: the owner, title, source and planet are set by the server.
 public class ChallengeFormViewModel
 {
     public int ChallengeId { get; set; }

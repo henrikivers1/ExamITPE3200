@@ -7,8 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GalacticSlicer.ViewComponents;
 
-// A view component is like a small controller for one part of the layout,
-// so _Layout.cshtml no longer needs the DbContext.
+// A view component is like a small controller for one part of the layout:
+// it loads the navbar's player info, so _Layout.cshtml needs no data access.
 public class NavUserViewComponent : ViewComponent
 {
     private readonly UserManager<IdentityUser> _userManager;
