@@ -16,7 +16,7 @@ public class CharacterController : Controller
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IPlayerProgressService _progressService;
 
-        public CharacterController(ICharacterRepository characterRepository, ILogger<CharacterController> logger, ICharacterService characterService, UserManager<IdentityUser> userManager, IPlayerProgressService progressService)
+    public CharacterController(ICharacterRepository characterRepository, ILogger<CharacterController> logger, ICharacterService characterService, UserManager<IdentityUser> userManager, IPlayerProgressService progressService)
     {
         _characterRepository = characterRepository;
         _logger = logger;
@@ -48,8 +48,7 @@ public class CharacterController : Controller
             activeCharacterId = progress.ActiveCharacterId;
             ownedCharacterIds = await _characterService.GetOwnedCharacterIdsAsync(userId);
 
-            //"Owned only" needs to know what the player owns, so it is filtered here, not in the repository
-            if (ownedOnly)
+            // "Owned only" needs to know what the player owns, so it is filtered here, not in the repository            if (ownedOnly)
             {
                 characters = characters.Where(c => ownedCharacterIds.Contains(c.CharacterId));
             }
@@ -69,7 +68,6 @@ public class CharacterController : Controller
 
         return View(viewModel);
     }
-
 
     // POST: /Character/Buy - only logged-in players
 

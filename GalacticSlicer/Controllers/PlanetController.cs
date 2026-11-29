@@ -159,13 +159,13 @@ public class PlanetController : Controller
 
             // Options are shuffled so the correct answer isn't always in the same place
             Questions = questions
-                 .Select(c => new MissionQuestionViewModel
-                 {
+                .Select(c => new MissionQuestionViewModel
+                {
                      ChallengeId = c.ChallengeId,
                      Question = c.Question,
                      Options = QuestionService.ShuffledOptions(c)
-                 })
-                 .ToList()
+                })
+                .ToList()
         };
 
         return View(model);
@@ -349,7 +349,7 @@ public class PlanetController : Controller
     }
     // ---------- Manage planets (CRUD) ----------
 
-    //The Planet CSS in
+    // The planet looks that have CSS in site.css (Planet.CssClass)
     private static readonly string[] PlanetStyles =
         { "tatooine", "naboo", "coruscant", "kamino", "hoth", "endor" };
 

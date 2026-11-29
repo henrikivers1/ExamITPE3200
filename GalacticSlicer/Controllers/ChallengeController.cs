@@ -218,7 +218,7 @@ public class ChallengeController : Controller
 
         if (ModelState.IsValid)
         {
-            // Owner, title and correct answer are set on the server. Source, planet and reward stay empty,
+            // Owner, title and correct answer are set on the server. Source and planet stay empty,
             // so a user can't post their way into the planet missions or another user's list.
             var challenge = new Challenge
             {
@@ -290,7 +290,7 @@ public class ChallengeController : Controller
         {
             try
             {
-                // Copy only the fields the form edits, so owner, source, planet and reward can't be changed
+                // Copy only the fields the form edits, so owner, source and planet can't be changed
                 existing.Title = QuestionService.MakeTitle(model.Question);
                 existing.Question = model.Question;
                 existing.CorrectAnswer = CorrectAnswerText(model);

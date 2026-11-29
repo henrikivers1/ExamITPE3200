@@ -1,7 +1,6 @@
 @model GalacticSlicer.ViewModels.NavUserViewModel
 
-@* Moved here from _Layout.cshtml. The data comes from NavUserViewComponent. *@
-<div class="gs-nav-user">
+    @* The navbar's player info (badge, name, Credits). The data comes from NavUserViewComponent. *@<div class="gs-nav-user">
     @* the equipped character's badge, or an empty circle if nothing is equipped *@
     <span class="gs-user-badge" title="@(Model.ActiveCharacter?.Name ?? "No badge equipped")">
         <partial name="_CharacterBadge" model="Model.ActiveCharacter" />
