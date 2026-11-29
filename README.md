@@ -33,7 +33,7 @@ dotnet run
 
 Then open http://localhost:5187 (or use `dotnet run --launch-profile https` for https://localhost:7153).
 
-On startup in Development (the default for `dotnet run`), the app creates the SQLite database `GalacticSlicer.db` if it is missing, applies all migrations and seeds the planets, characters, the mission questions from `DAL/SeedData/Questions.json` and an admin account. There is no need to run `dotnet ef database update` by hand.
+On startup in Development (the default for `dotnet run`), the app creates the SQLite database `GalacticSlicer.db` if it is missing, applies all migrations and seeds the planets, characters, the mission questions from `DAL/SeedData/Questions.json`, an admin account and a standard user. There is no need to run `dotnet ef database update` by hand.
 
 ### Logging in
 
@@ -128,7 +128,7 @@ Then open http://localhost:5173. The client calls the API on http://localhost:51
 
 On Windows PowerShell, `npm` can be blocked with "running scripts is disabled on this system". Use `npm.cmd ci` and `npm.cmd run dev` instead, or allow local scripts once with `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
 
-On startup the API creates the SQLite database `GalacticSlicerApi.db` if it is missing, applies all migrations and seeds the six planets, the five characters, the mission questions (Subapp 2's own copy of `Questions.json` in `GalacticSlicer.Api/SeedData/`) and the Admin role.
+On startup the API creates the SQLite database `GalacticSlicerApi.db` if it is missing, applies all migrations and seeds the six planets, the five characters, the mission questions (Subapp 2's own copy of `Questions.json` in `GalacticSlicer.Api/SeedData/`) and the Admin role. In Development it also creates a standard user (see Logging in).
 
 In Development the API creates a temporary key for signing the JWTs, so no setup is needed. Tokens then stop working when the API restarts, and players simply log in again. Outside Development a key must be set in `Jwt:Key`.
 
@@ -136,6 +136,7 @@ In Development the API creates a temporary key for signing the JWTs, so no setup
 
 Subapp 2 logs in with **email** and password, and its accounts are separate from Subapp 1's.
 
+- **Standard user:** email `user@galacticslicer.local`, password `User123!` (seeded on startup in Development, no admin rights).
 - **New players:** create an account with **Sign up**, then log in.
 - **Admin:** no admin is seeded by default. To get one, set the admin's email and password with user secrets before starting the API:
 
@@ -226,6 +227,7 @@ We used AI to:
 - discuss how course examples could be adapted to Galactic Slicer
 - get suggestions for HTML and CSS structure and styling
 - improve and adjust frontend code where needed
+- generate isolated pieces of code (for example the service interfaces, the SVG badges and the exception filter), which the group reviewed and tested
 
 The final code was reviewed and adjusted by the group to fit the project and the assignment requirements.
 
@@ -240,38 +242,4 @@ The project ignores generated and local files such as:
 
 ## Group work
 
-### Candidate ID 1
-
-My main responsibilities were:
-
-- Challenge model
-- Entity Framework setup
-- SQLite database setup
-- DbContext
-- Database registration in Program.cs
-- Server-side validation
-- Error handling
-- Logging
-
-### Candidate ID 2
-
-My main responsibilities were:
-
-- ChallengeController
-- CRUD functionality
-- CRUD views
-- Create and Edit forms
-- Displaying Challenge data from the database
-- Connecting CRUD operations to Entity Framework Core
-
-### Candidate ID 3
-
-My main responsibilities were:
-
-- Frontend design
-- Navigation
-- Home page
-- Challenge and Practice pages
-- Galaxy and Progress pages
-- Login and Sign Up pages
-- CSS, Bootstrap and JavaScript
+See section 1.7 of the project documentation for the full list of contributions.
